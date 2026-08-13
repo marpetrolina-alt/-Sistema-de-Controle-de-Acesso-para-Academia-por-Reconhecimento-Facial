@@ -20,7 +20,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
     <title>Alunos - Academia</title>
 
     <link rel="stylesheet"
-          href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/alunos.css">
+          href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/alunos.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">

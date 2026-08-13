@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/style.css">
+
+<link rel="stylesheet" href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
@@ -28,7 +29,8 @@
 <p class="welcome">Bem-vindo!<br>Faça login para continuar.</p>
 
 <form method="POST"
-action="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/login/autenticar"
+
+action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login/autenticar"
 class="login-form">
 
 <div class="form-group">
