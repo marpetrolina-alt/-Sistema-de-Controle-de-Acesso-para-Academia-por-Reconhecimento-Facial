@@ -1,3 +1,11 @@
+<?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -44,10 +52,12 @@
 
         </div>
 
+
         <p class="welcome">
             Bem-vindo!<br>
             Faça login para continuar.
         </p>
+
 
         <form method="POST"
               action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login/autenticar"
@@ -123,7 +133,9 @@
                 class="btn-login"
                 type="submit"
             >
+
                 Entrar
+
             </button>
 
         </form>
@@ -134,4 +146,4 @@
 
 </body>
 
-</html>
+</html>   

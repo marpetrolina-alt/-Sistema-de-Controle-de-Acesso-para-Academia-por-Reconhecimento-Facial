@@ -10,7 +10,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
+ 
 <head>
 
     <meta charset="UTF-8">
@@ -19,7 +19,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
     <title>Alunos - Academia</title> 
 
-    <link rel="stylesheet" href="css/alunos.css">
+    <link rel="stylesheet"
+          href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/alunos.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
