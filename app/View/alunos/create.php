@@ -20,7 +20,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
     <title>Cadastrar Aluno - Academia</title>
 
     <link rel="stylesheet"
-          href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/alunos.css">
+          href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/alunos.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -49,7 +49,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <nav class="menu">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/dashboard">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard">
 
                 <i class="bi bi-house-door-fill"></i>
 
@@ -57,7 +57,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos"
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos"
                class="active">
 
                 <i class="bi bi-people-fill"></i>
@@ -94,7 +94,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <div class="logout">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/logout">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/logout">
 
                 <i class="bi bi-box-arrow-right"></i>
 
@@ -154,7 +154,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
 
             <form method="POST"
-                  action="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos/store"
+                  action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/store"
                   class="student-form">
 
                 <div class="form-grid">
@@ -245,7 +245,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                 <div class="form-actions">
 
                     <a
-                        href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos"
+                        href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos"
                         class="btn-secondary"
                     >
 

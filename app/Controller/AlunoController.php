@@ -13,7 +13,7 @@ class AlunoController
         }
 
         if (!isset($_SESSION['usuario_id'])) {
-            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/login");
+            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login");
             exit;
         }
     }
@@ -32,18 +32,18 @@ class AlunoController
     }
 
     // CREATE - Salvar novo aluno
-
     public function store()
-{
-    $this->verificarLogin();
+    {
+        $this->verificarLogin();
 
-    $_POST['cpf'] = trim($_POST['cpf']);
+        $_POST['cpf'] = trim($_POST['cpf']);
 
-    $this->model->cadastrar($_POST);
+        $this->model->cadastrar($_POST);
 
-    header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos");
-    exit;
-}
+        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos");
+        exit;
+    }
+
     // READ - Listar alunos
     public function index()
     {
@@ -67,20 +67,17 @@ class AlunoController
     }
 
     // UPDATE - Atualizar aluno
+    public function update()
+    {
+        $this->verificarLogin();
 
-   public function update()
-{
-    $this->verificarLogin();
+        $id = $_POST['id'];
 
-    $id = $_POST['id'];
+        $_POST['cpf'] = trim($_POST['cpf']);
 
-    $_POST['cpf'] = trim($_POST['cpf']);
+        $this->model->atualizar($id, $_POST);
 
-    $this->model->atualizar($id, $_POST);
-
-   
-
-        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos");
+        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos");
         exit;
     }
 
@@ -93,7 +90,7 @@ class AlunoController
 
         $this->model->excluir($id);
 
-        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos");
+        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos");
         exit;
     }
 }

@@ -17,8 +17,9 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
     <title>Dashboard - Academia</title>
 
-    <link rel="stylesheet"
-          href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/dashboard.css">
+    
+     <link rel="stylesheet"
+      href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/dashboard.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -55,7 +56,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos">
+            
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos">
 
                 <i class="bi bi-people-fill"></i>
 
@@ -63,13 +65,16 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="#">
+           <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
 
-                <i class="bi bi-person-badge-fill"></i>
+    <i class="bi bi-person-badge-fill"></i>
 
-                Usuários
+    Usuários
 
-            </a>
+           </a>
+
+               
+         
 
             <a href="#">
 
@@ -91,7 +96,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <div class="logout">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/logout">
+            
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/logout">
 
                 <i class="bi bi-box-arrow-right"></i>
 

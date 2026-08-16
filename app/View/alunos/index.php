@@ -17,13 +17,20 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Alunos - Academia</title>
+    <title>Alunos - Academia</title> 
 
-    <link rel="stylesheet"
-          href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/alunos.css">
+    <link rel="stylesheet" href="css/alunos.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+
+
+<style>
+    
+
+</style>
 
 </head>
 
@@ -49,7 +56,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <nav class="menu">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/dashboard">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard">
 
                 <i class="bi bi-house-door-fill"></i>
 
@@ -57,7 +64,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="#" class="active">
+            <a href="#"
+               class="active">
 
                 <i class="bi bi-people-fill"></i>
 
@@ -65,14 +73,15 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="#">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
 
-                <i class="bi bi-person-badge-fill"></i>
+    <i class="bi bi-person-badge-fill"></i>
 
-                Usuários
+    Usuários
 
-            </a>
+</a>
 
+           
             <a href="#">
 
                 <i class="bi bi-camera-fill"></i>
@@ -93,7 +102,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <div class="logout">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/logout">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/logout">
 
                 <i class="bi bi-box-arrow-right"></i>
 
@@ -150,7 +159,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                 </div>
 
                 <a
-                    href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos/create"
+                    href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/create"
                     class="btn-primary"
                 >
 
@@ -242,7 +251,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                     <td class="actions">
 
                                         <a
-                                            href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos/edit?id=<?= $aluno['id'] ?>"
+                                            href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/edit?id=<?= $aluno['id'] ?>"
                                             class="btn-edit"
                                             title="Editar aluno"
                                         >
@@ -252,7 +261,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                         </a>
 
                                         <a
-                                            href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos/delete?id=<?= $aluno['id'] ?>"
+                                            href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/delete?id=<?= $aluno['id'] ?>"
                                             class="btn-delete"
                                             title="Excluir aluno"
                                             onclick="return confirm('Tem certeza que deseja excluir este aluno?')"

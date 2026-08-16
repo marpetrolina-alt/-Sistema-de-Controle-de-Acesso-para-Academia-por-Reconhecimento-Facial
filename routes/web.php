@@ -32,6 +32,30 @@ $router->get(
     'AlunoController@delete'
 );
 
+
+// Rotas de usuários
+
+$router->get(
+    '/usuarios',
+    'UsuarioController@index'
+);
+
+$router->get(
+    '/usuarios/edit',
+    'UsuarioController@edit'
+);
+
+$router->post(
+    '/usuarios/update',
+    'UsuarioController@update'
+);
+
+$router->get(
+    '/usuarios/delete',
+    'UsuarioController@delete'
+);
+
+
 // Dashboard
 
 $router->get(

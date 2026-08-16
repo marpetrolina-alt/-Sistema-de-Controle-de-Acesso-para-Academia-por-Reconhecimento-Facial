@@ -35,8 +35,11 @@ class AuthController
             $_SESSION['usuario_nome'] = $usuario['nome'];
 
            
-            header("Location: /teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/dashboard");
+            
+            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard");
+
             exit;
+
         }
 
         echo "E-mail ou senha inválidos.";
@@ -52,7 +55,7 @@ class AuthController
 
         session_destroy();
 
-        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/login");
+        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login");
         exit;
     }
 }
