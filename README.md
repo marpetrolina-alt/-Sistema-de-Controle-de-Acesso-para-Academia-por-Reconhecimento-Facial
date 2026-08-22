@@ -131,6 +131,7 @@ Estrutura do Projeto
 
 A estrutura principal do projeto está organizada da seguinte forma:
 
+```text
 app/
 ├── Controller/
 │   ├── AlunoController.php
@@ -156,12 +157,19 @@ routes/
 
 public/
 ├── css/
+│   ├── alunos.css
+│   ├── dashboard.css
+│   ├── global.css
+│   └── style.css
+│
 ├── uploads/
 │   └── alunos/
+│
 └── index.php
+```
 Próximas Melhorias
 
-Entre as próximas etapas previstas para o projeto estão:
+Entre as próximas etapas previstas para o projeto estão: 
 
 Implementação do reconhecimento facial;
 Desenvolvimento do controle de acesso dos alunos;
