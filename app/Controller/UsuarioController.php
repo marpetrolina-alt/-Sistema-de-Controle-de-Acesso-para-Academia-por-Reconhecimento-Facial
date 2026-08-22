@@ -6,7 +6,9 @@ class UsuarioController
 {
     private $model;
 
-    // Verificar se o usuário está logado
+
+    // VERIFICAR SE O USUÁRIO ESTÁ LOGADO
+
     private function verificarLogin()
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -14,27 +16,40 @@ class UsuarioController
         }
 
         if (!isset($_SESSION['usuario_id'])) {
-            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login");
+
+            header(
+                "Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login"
+            );
+
             exit;
         }
     }
+
+
+    // CONSTRUTOR
 
     public function __construct($pdo)
     {
         $this->model = new Usuario($pdo);
     }
 
-    // READ - Listar usuários
+
+    // READ - LISTAR USUÁRIOS
+
     public function index()
     {
         $this->verificarLogin();
 
         $usuarios = $this->model->listar();
 
-        require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'View' . DIRECTORY_SEPARATOR . 'usuarios' . DIRECTORY_SEPARATOR . 'index.php';
+        require_once
+            __DIR__ .
+            "/../View/usuarios/index.php";
     }
 
-    // UPDATE - Exibir formulário de edição
+
+    // UPDATE - EXIBIR FORMULÁRIO DE EDIÇÃO
+
     public function edit()
     {
         $this->verificarLogin();
@@ -43,10 +58,14 @@ class UsuarioController
 
         $usuario = $this->model->buscar($id);
 
-        require __DIR__ . "/../View/usuarios/edit.php";
+        require
+            __DIR__ .
+            "/../View/usuarios/edit.php";
     }
 
-    // UPDATE - Atualizar usuário
+
+    // UPDATE - ATUALIZAR USUÁRIO
+
     public function update()
     {
         $this->verificarLogin();
@@ -54,18 +73,31 @@ class UsuarioController
         $id = $_POST['id'];
 
         $dados = [
+
             'nome' => trim($_POST['nome']),
+
             'email' => trim($_POST['email']),
+
             'status' => $_POST['status']
+
         ];
 
-        $this->model->atualizar($id, $dados);
+        $this->model->atualizar(
+            $id,
+            $dados
+        );
 
-        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios");
+
+        header(
+            "Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios"
+        );
+
         exit;
     }
 
-    // DELETE - Excluir usuário
+
+    // DELETE - EXCLUIR USUÁRIO
+
     public function delete()
     {
         $this->verificarLogin();
@@ -74,7 +106,11 @@ class UsuarioController
 
         $this->model->excluir($id);
 
-        header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios");
+
+        header(
+            "Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios"
+        );
+
         exit;
     }
 }

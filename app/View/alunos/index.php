@@ -184,6 +184,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                         <tr>
 
                             <th>ID</th>
+                               
+                            <th>Foto</th>
 
                             <th>Nome</th>
 
@@ -228,14 +230,39 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                     <td>
                                         <?= htmlspecialchars($aluno['id']) ?>
                                     </td>
+                              
+                                       <tr>
 
-                                    <td class="student-name">
+    <td>
+        <?= htmlspecialchars($aluno['id']) ?>
+    </td>
 
-                                        <i class="bi bi-person-circle"></i>
 
-                                        <?= htmlspecialchars($aluno['nome']) ?>
+    <td class="student-photo">
 
-                                    </td>
+        <?php if (!empty($aluno['foto'])): ?>
+
+            <img
+                src="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/uploads/alunos/<?= htmlspecialchars($aluno['foto']) ?>"
+                alt="Foto de <?= htmlspecialchars($aluno['nome']) ?>"
+            >
+
+        <?php else: ?>
+
+            <i class="bi bi-person-circle"></i>
+
+        <?php endif; ?>
+
+    </td>
+
+
+    <td class="student-name">
+
+        <i class="bi bi-person-circle"></i>
+
+        <?= htmlspecialchars($aluno['nome']) ?>
+
+    </td>
 
                                     <td>
                                         <?= htmlspecialchars($aluno['cpf']) ?>

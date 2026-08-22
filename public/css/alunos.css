@@ -1,4 +1,5 @@
-/* =========================================
+
+.input-foto /* =========================================
    ALUNOS - SISTEMA DA ACADEMIA
 ========================================= */
 
@@ -514,10 +515,11 @@ tbody tr:hover {
 .form-grid {
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    
+      grid-template-columns: repeat(2, 1fr);
 
     gap: 24px;
-}
+}.
 
 .form-group {
     display: flex;
@@ -525,6 +527,7 @@ tbody tr:hover {
     flex-direction: column;
 
     gap: 8px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -537,6 +540,7 @@ tbody tr:hover {
 
 .form-group input {
     width: 100%;
+    box-sizing: border-box;
 
     padding: 13px 15px;
 
@@ -553,6 +557,8 @@ tbody tr:hover {
     outline: none;
 
     transition: .2s;
+
+    
 }
 
 .form-group input:focus {
@@ -705,4 +711,301 @@ tbody tr:hover {
 
         justify-content: center;
     }
+}
+
+.status-active {
+    color: green;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: red;
+    font-weight: 600;
+}
+
+
+.student-photo {
+    width: 70px;
+    text-align: center;
+}
+
+.student-photo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.student-photo i {
+    font-size: 40px;
+    color: #999;
+}
+
+/* Prévia da foto no cadastro */
+
+.photo-preview {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.photo-preview img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+} 
+
+/* FOTO ATUAL NA TELA DE EDIÇÃO */
+
+.photo-preview-edit .foto-atual {
+
+    display: block;
+
+    opacity: 1;
+
+}
+
+ 
+.photo-preview span {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Botão remover foto */
+
+.btn-remove-photo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #dc3545;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-remove-photo:hover {
+    background-color: #bb2d3b;
+}
+
+/* Botão personalizado para escolher foto */
+
+.input-file-custom input[type="file"] {
+    display: none !important;
+}
+
+/* Botão para escolher a foto */
+
+.btn-choose-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #2563eb;
+    color: #ffffff !important;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.2s ease;
+}
+
+.btn-choose-photo:hover {
+    background-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-choose-photo:active {
+    transform: translateY(0);
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+/* ALTERAR FOTO */
+
+.photo-upload {
+
+    margin-top: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.btn-select-photo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+
+}
+
+
+.btn-select-photo:hover {
+
+    transform: translateY(-1px);
+
+}
+
+
+.file-name {
+
+    font-size: 14px;
+
+    color: #666;
+
+}
+
+
+.photo-upload + small {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #888;
+
+}
+/* ESCONDE O BOTÃO PADRÃO DE ESCOLHER ARQUIVO */
+
+.input-foto {
+    display: none;
+}
+
+
+/* BOTÃO PERSONALIZADO PARA ESCOLHER NOVA FOTO */
+
+.btn-escolher-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    padding: 12px 18px;
+
+    background: #2563EB;
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-escolher-foto:hover {
+    opacity: 0.85;
+}
+
+/* CAMPO PERSONALIZADO PARA ALTERAR FOTO */
+
+.input-foto {
+    display: none;
+}
+
+.btn-escolher-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    padding: 12px 18px;
+
+    background: #2563EB;
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-escolher-foto:hover {
+    background: #1D4ED8;
+}
+
+#nome-arquivo {
+    font-size: 13px;
+
+    color: #6B7280;
+
+    margin-top: 4px;
+}
+
+.form-group small {
+    font-size: 12px;
+
+    color: #9CA3AF;
+
+    margin-top: 2px;
+}
+
+.btn-escolher-foto,
+.btn-escolher-foto:visited,
+.btn-escolher-foto:hover,
+.btn-escolher-foto:active {
+    color: #FFFFFF !important;
+}
+
+.btn-escolher-foto i {
+    color: black!important;
 }

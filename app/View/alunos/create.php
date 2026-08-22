@@ -66,7 +66,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="#">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
 
                 <i class="bi bi-person-badge-fill"></i>
 
@@ -155,9 +155,13 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             <form method="POST"
                   action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/store"
-                  class="student-form">
+                  class="student-form"
+                  enctype="multipart/form-data">
 
                 <div class="form-grid">
+
+
+                    <!-- NOME -->
 
                     <div class="form-group">
 
@@ -176,6 +180,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                     </div>
 
 
+                    <!-- CPF -->
+
                     <div class="form-group">
 
                         <label for="cpf">
@@ -193,6 +199,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                     </div>
 
 
+                    <!-- TELEFONE -->
+
                     <div class="form-group">
 
                         <label for="telefone">
@@ -208,6 +216,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                     </div>
 
+
+                    <!-- E-MAIL -->
 
                     <div class="form-group">
 
@@ -225,6 +235,8 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                     </div>
 
 
+                    <!-- DATA DE NASCIMENTO -->
+
                     <div class="form-group">
 
                         <label for="data_nascimento">
@@ -239,8 +251,76 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                     </div>
 
+
+                    <!-- FOTO -->
+
+                    <div class="form-group">
+
+                        <label for="foto">
+                            Foto do aluno
+                        </label>
+
+                        <div class="input-file-custom">
+
+    <input
+        type="file"
+        id="foto"
+        name="foto"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <label for="foto" class="btn-choose-photo">
+
+        <i class="bi bi-camera-fill"></i>
+
+        <span id="nomeArquivo">
+            Escolha aqui sua foto!
+        </span>
+
+    </label>
+
+</div>
+
+
+                        <!-- PRÉVIA DA FOTO -->
+
+                        <div class="photo-preview">
+
+                            <img
+                                id="previewFoto"
+                                src=""
+                                alt="Prévia da foto do aluno"
+                            >
+
+                            <span id="textoPreview">
+                                Nenhuma foto selecionada
+                            </span>
+
+
+                            <!-- BOTÃO REMOVER FOTO -->
+
+                            <button
+                                type="button"
+                                id="removerFoto"
+                                class="btn-remove-photo"
+                                style="display: none;"
+                            >
+
+                                <i class="bi bi-trash3-fill"></i>
+
+                                Remover foto
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
                 </div>
 
+
+                <!-- BOTÕES DO FORMULÁRIO -->
 
                 <div class="form-actions">
 
@@ -256,8 +336,10 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                     </a>
 
 
-                    <button type="submit"
-                            class="btn-primary">
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                    >
 
                         <i class="bi bi-person-plus-fill"></i>
 
@@ -274,6 +356,98 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
     </main>
 
 </div>
+
+
+<!-- JAVASCRIPT DA PRÉVIA DA FOTO -->
+
+<script>
+
+    const inputFoto = document.getElementById('foto');
+    const previewFoto = document.getElementById('previewFoto');
+    const textoPreview = document.getElementById('textoPreview');
+    const removerFoto = document.getElementById('removerFoto');
+     const nomeArquivo = document.getElementById('nomeArquivo');
+
+
+    // QUANDO UMA FOTO FOR ESCOLHIDA
+
+    inputFoto.addEventListener('change', function () {
+
+        const arquivo = this.files[0];
+
+
+        if (arquivo) {
+
+            const leitor = new FileReader();
+
+
+            leitor.onload = function (evento) {
+
+                previewFoto.src = evento.target.result;
+
+                previewFoto.style.display = 'block';
+               
+                nomeArquivo.textContent = arquivo.name;
+
+
+                // FADE PARA APARECER
+
+                setTimeout(function () {
+
+                    previewFoto.style.opacity = '1';
+
+                }, 10);
+
+
+                textoPreview.style.display = 'none';
+
+                removerFoto.style.display = 'inline-flex';
+
+            };
+
+
+            leitor.readAsDataURL(arquivo);
+
+        }
+
+    });
+
+
+    // QUANDO CLICAR EM REMOVER FOTO
+
+    removerFoto.addEventListener('click', function () {
+    nomeArquivo.textContent = 'Escolha aqui sua foto!';
+
+        // LIMPA O ARQUIVO SELECIONADO
+
+        inputFoto.value = '';
+
+
+        // FADE PARA DESAPARECER
+
+        previewFoto.style.opacity = '0';
+
+
+        // ESCONDE O BOTÃO
+
+        removerFoto.style.display = 'none';
+
+
+        // ESPERA O FADE TERMINAR
+
+        setTimeout(function () {
+
+            previewFoto.src = '';
+
+            previewFoto.style.display = 'none';
+
+            textoPreview.style.display = 'block';
+
+        }, 250);
+
+    });
+
+</script>
 
 </body>
 

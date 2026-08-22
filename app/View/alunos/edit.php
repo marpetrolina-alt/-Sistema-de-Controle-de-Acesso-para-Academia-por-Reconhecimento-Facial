@@ -19,17 +19,22 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
     <title>Editar Aluno - Academia</title>
 
-    <link rel="stylesheet"
-          href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/css/alunos.css">
+    <link
+        rel="stylesheet"
+        href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/alunos.css"
+    >
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
 
 </head>
 
 <body>
 
 <div class="alunos-layout">
+
 
     <!-- SIDEBAR -->
 
@@ -47,9 +52,12 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         </div>
 
+
+        <!-- MENU -->
+
         <nav class="menu">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/dashboard">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard">
 
                 <i class="bi bi-house-door-fill"></i>
 
@@ -57,8 +65,11 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos"
-               class="active">
+
+            <a
+                href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos"
+                class="active"
+            >
 
                 <i class="bi bi-people-fill"></i>
 
@@ -66,13 +77,15 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="#">
+
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
 
                 <i class="bi bi-person-badge-fill"></i>
 
                 Usuários
 
             </a>
+
 
             <a href="#">
 
@@ -81,6 +94,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                 Reconhecimento
 
             </a>
+
 
             <a href="#">
 
@@ -92,9 +106,12 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         </nav>
 
+
+        <!-- LOGOUT -->
+
         <div class="logout">
 
-            <a href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/logout">
+            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/logout">
 
                 <i class="bi bi-box-arrow-right"></i>
 
@@ -107,9 +124,12 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
     </aside>
 
 
-    <!-- CONTEÚDO -->
+    <!-- CONTEÚDO PRINCIPAL -->
 
     <main class="content">
+
+
+        <!-- CABEÇALHO -->
 
         <header class="topbar">
 
@@ -117,9 +137,12 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                 <h1>Editar Aluno</h1>
 
-                <p>Atualize as informações do aluno.</p>
+                <p>
+                    Atualize as informações do aluno.
+                </p>
 
             </div>
+
 
             <div class="user">
 
@@ -134,7 +157,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
         </header>
 
 
-        <!-- FORMULÁRIO -->
+        <!-- PAINEL -->
 
         <section class="students-panel">
 
@@ -153,131 +176,220 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
             </div>
 
 
+            <!-- FORMULÁRIO -->
+
             <form
-                method="POST"
-                action="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos/update"
-                class="student-form"
+    method="POST"
+    action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos/update"
+    class="student-form"
+    enctype="multipart/form-data"
+>
+
+    <!-- ID DO ALUNO -->
+
+    <input
+        type="hidden"
+        name="id"
+        value="<?= htmlspecialchars($aluno['id']) ?>"
+    >
+
+
+    <!-- GRID DOS CAMPOS -->
+
+    <div class="form-grid">
+
+
+        <!-- NOME -->
+
+        <div class="form-group">
+
+            <label for="nome">
+                Nome completo
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                value="<?= htmlspecialchars($aluno['nome']) ?>"
+                required
             >
 
-                <input
-                    type="hidden"
-                    name="id"
-                    value="<?= htmlspecialchars($aluno['id']) ?>"
-                >
+        </div>
 
 
-                <div class="form-grid">
+        <!-- CPF -->
 
-                    <div class="form-group">
+        <div class="form-group">
 
-                        <label for="nome">
-                            Nome completo
-                        </label>
+            <label for="cpf">
+                CPF
+            </label>
 
-                        <input
-                            type="text"
-                            id="nome"
-                            name="nome"
-                            value="<?= htmlspecialchars($aluno['nome']) ?>"
-                            required
-                        >
+            <input
+                type="text"
+                id="cpf"
+                name="cpf"
+                value="<?= htmlspecialchars($aluno['cpf']) ?>"
+                required
+            >
 
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="cpf">
-                            CPF
-                        </label>
-
-                        <input
-                            type="text"
-                            id="cpf"
-                            name="cpf"
-                            value="<?= htmlspecialchars($aluno['cpf']) ?>"
-                            required
-                        >
-
-                    </div>
+        </div>
 
 
-                    <div class="form-group">
+        <!-- TELEFONE -->
 
-                        <label for="telefone">
-                            Telefone
-                        </label>
+        <div class="form-group">
 
-                        <input
-                            type="text"
-                            id="telefone"
-                            name="telefone"
-                            value="<?= htmlspecialchars($aluno['telefone'] ?? '') ?>"
-                        >
+            <label for="telefone">
+                Telefone
+            </label>
 
-                    </div>
+            <input
+                type="text"
+                id="telefone"
+                name="telefone"
+                value="<?= htmlspecialchars($aluno['telefone'] ?? '') ?>"
+            >
 
-
-                    <div class="form-group">
-
-                        <label for="email">
-                            E-mail
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value="<?= htmlspecialchars($aluno['email'] ?? '') ?>"
-                        >
-
-                    </div>
+        </div>
 
 
-                    <div class="form-group">
+        <!-- E-MAIL -->
 
-                        <label for="data_nascimento">
-                            Data de nascimento
-                        </label>
+        <div class="form-group">
 
-                        <input
-                            type="date"
-                            id="data_nascimento"
-                            name="data_nascimento"
-                            value="<?= htmlspecialchars($aluno['data_nascimento'] ?? '') ?>"
-                        >
+            <label for="email">
+                E-mail
+            </label>
 
-                    </div>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<?= htmlspecialchars($aluno['email'] ?? '') ?>"
+            >
 
-                </div>
+        </div>
 
 
-                <div class="form-actions">
+        <!-- DATA DE NASCIMENTO -->
 
-                    <a
-                        href="/teste-github/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/alunos"
-                        class="btn-secondary"
+        <div class="form-group">
+
+            <label for="data_nascimento">
+                Data de nascimento
+            </label>
+
+            <input
+                type="date"
+                id="data_nascimento"
+                name="data_nascimento"
+                value="<?= htmlspecialchars($aluno['data_nascimento'] ?? '') ?>"
+            >
+
+        </div>
+
+
+        <!-- FOTO ATUAL -->
+
+        <div class="form-group">
+
+            <label>
+                Foto atual
+            </label>
+
+            <div class="photo-preview photo-preview-edit">
+
+                <?php if (!empty($aluno['foto'])): ?>
+
+                    <img
+                        
+                        src="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/uploads/alunos/<?php echo urlencode($aluno['foto']); ?>"
+                        alt="Foto de <?= htmlspecialchars($aluno['nome']) ?>"
+                        class="foto-atual"
                     >
 
-                        <i class="bi bi-arrow-left"></i>
+                <?php else: ?>
 
-                        Voltar
+                    <span>
+                        Nenhuma foto cadastrada
+                    </span>
 
-                    </a>
+                <?php endif; ?>
+
+            </div>
+
+        </div>
 
 
-                    <button
-                        type="submit"
-                        class="btn-primary"
-                    >
+        <!-- NOVA FOTO -->
 
-                        <i class="bi bi-check-circle-fill"></i>
+        <!-- NOVA FOTO -->
 
-                        Atualizar Aluno
+<div class="form-group">
 
-                    </button>
+    <label for="foto">
+        Alterar foto
+    </label>
 
-                </div>
+    <input
+        type="file"
+        id="foto"
+        name="foto"
+        accept=".jpg,.jpeg,.png,.webp"
+        class="input-foto"
+    >
+
+    <label
+        for="foto"
+        class="btn-escolher-foto"
+    >
+        <i class="bi bi-camera-fill"></i>
+
+        Escolher nova foto
+    </label>
+
+    
+   
+
+</div>
+
+
+
+    </div>
+    <!-- FIM DO FORM-GRID -->
+
+
+    <!-- BOTÕES -->
+
+    <div class="form-actions">
+
+        <a
+            href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos"
+            class="btn-secondary"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Voltar
+
+        </a>
+
+
+        <button
+            type="submit"
+            class="btn-primary"
+        >
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            Atualizar Aluno
+
+        </button>
+
+    </div>
+
 
             </form>
 
@@ -287,6 +399,41 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
 </div>
 
+
+<script>
+
+    const inputFoto =
+        document.getElementById('foto');
+
+    const nomeArquivo =
+        document.getElementById('nome-arquivo');
+
+
+    inputFoto.addEventListener(
+        'change',
+        function () {
+
+            if (
+                this.files &&
+                this.files.length > 0
+            ) {
+
+                nomeArquivo.textContent =
+                    this.files[0].name;
+
+            } else {
+
+                nomeArquivo.textContent =
+                    'Nenhuma nova foto selecionada';
+
+            }
+
+        }
+    );
+
+</script>
+
+
 </body>
 
-</html> 
+</html>
