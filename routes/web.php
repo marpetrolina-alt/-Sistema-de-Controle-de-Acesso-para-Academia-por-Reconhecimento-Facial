@@ -41,6 +41,16 @@ $router->get(
 );
 
 $router->get(
+    '/usuarios/create',
+    'UsuarioController@create'
+);  
+
+$router->post(
+    '/usuarios/store',
+    'UsuarioController@store'
+);
+
+$router->get(
     '/usuarios/edit',
     'UsuarioController@edit'
 );

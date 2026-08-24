@@ -49,6 +49,50 @@ class UsuarioController
         $this->model = new Usuario($pdo);
     }
 
+    // CREATE - EXIBIR FORMULÁRIO DE CADASTRO
+
+public function create()
+{
+    $this->verificarLogin();
+
+    $this->verificarAdmin();
+
+    require __DIR__ . "/../View/usuarios/create.php";
+}
+// CREATE - SALVAR NOVO USUÁRIO
+
+public function store()
+{
+    $this->verificarLogin();
+
+    $this->verificarAdmin();
+
+    $dados = [
+
+        'nome' => trim($_POST['nome']),
+
+        'email' => trim($_POST['email']),
+
+        'senha' => password_hash(
+            $_POST['senha'],
+            PASSWORD_DEFAULT
+        ),
+
+        'status' => $_POST['status'],
+
+        'perfil' => $_POST['perfil']
+
+    ];
+
+    $this->model->cadastrar($dados);
+
+
+    header(
+        "Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios"
+    );
+
+    exit;
+}
 
     // READ - LISTAR USUÁRIOS
 

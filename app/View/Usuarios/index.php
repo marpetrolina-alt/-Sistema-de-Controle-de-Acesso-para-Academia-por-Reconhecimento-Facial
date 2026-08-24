@@ -140,18 +140,28 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             <div class="panel-header">
 
-                <div>
+    <div>
 
-                    <h2>Lista de Usuários</h2>
+        <h2>Lista de Usuários</h2>
 
-                    <p>
-                        Usuários cadastrados no sistema.
-                    </p>
+        <p>
+            Usuários cadastrados no sistema.
+        </p>
 
-                </div>
+    </div>
 
-            </div>
+    <a
+        href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios/create"
+        class="btn-primary"
+    >
 
+        <i class="bi bi-person-plus-fill"></i>
+
+        Cadastrar Usuário
+
+    </a>
+
+</div>
 
             <!-- TABELA -->
 
