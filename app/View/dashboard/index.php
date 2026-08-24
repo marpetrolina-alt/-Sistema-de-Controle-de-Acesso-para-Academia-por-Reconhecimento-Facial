@@ -3,7 +3,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+
 $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
+$perfilUsuario = $_SESSION['usuario_perfil'] ?? '';
+
 ?>
 
 <!DOCTYPE html>
@@ -65,20 +68,24 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-           <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
+           <?php if ($perfilUsuario === 'ADMIN'): ?>
 
-    <i class="bi bi-person-badge-fill"></i>
+    <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios">
 
-    Usuários
+        <i class="bi bi-person-badge-fill"></i>
 
-           </a>
+        Usuários
+
+    </a>
+
+<?php endif; ?>
 
                
          
 
             <a href="#">
 
-                <i class="bi bi-camera-fill"></i>
+                <i class="bi bi-camera-fill"></i> 
 
                 Reconhecimento
 

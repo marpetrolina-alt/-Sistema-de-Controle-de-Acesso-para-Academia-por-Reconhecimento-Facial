@@ -25,6 +25,22 @@ class UsuarioController
         }
     }
 
+    // VERIFICAR SE O USUÁRIO É ADMINISTRADOR
+
+    private function verificarAdmin()
+    {
+       if (
+        !isset($_SESSION['usuario_perfil']) ||
+        $_SESSION['usuario_perfil'] !== 'ADMIN'
+    ) {
+
+        header(
+            "Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard"
+        );
+
+        exit;
+    }
+}
 
     // CONSTRUTOR
 
@@ -40,6 +56,8 @@ class UsuarioController
     {
         $this->verificarLogin();
 
+        $this->verificarAdmin();
+
         $usuarios = $this->model->listar();
 
         require_once
@@ -53,6 +71,7 @@ class UsuarioController
     public function edit()
     {
         $this->verificarLogin();
+        $this->verificarAdmin();
 
         $id = $_GET['id'];
 
@@ -69,6 +88,7 @@ class UsuarioController
     public function update()
     {
         $this->verificarLogin();
+        $this->verificarAdmin();
 
         $id = $_POST['id'];
 
@@ -101,6 +121,7 @@ class UsuarioController
     public function delete()
     {
         $this->verificarLogin();
+        $this->verificarAdmin();
 
         $id = $_GET['id'];
 
