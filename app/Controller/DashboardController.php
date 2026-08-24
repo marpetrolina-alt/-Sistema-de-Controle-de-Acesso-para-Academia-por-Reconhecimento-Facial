@@ -16,7 +16,7 @@ class DashboardController
         }
 
         if (!isset($_SESSION['usuario_id'])) {
-            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial-main/public/login");
+            header("Location: /-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login");
             exit;
         }
 
