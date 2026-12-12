@@ -6,10 +6,27 @@ class Database
     {
         try {
 
+            if ($_SERVER['SERVER_NAME'] === 'localhost') {
+
+                // Ambiente de desenvolvimento
+                $host = 'localhost';
+                $dbname = 'academia';
+                $usuario = 'root';
+                $senha = '';
+
+            } else {
+
+                // Ambiente de produção - InfinityFree
+                $host = 'sql110.infinityfree.com';
+                $dbname = 'if0_42854259if0_42854259';
+                $usuario = 'if0_42854259';
+                $senha = 'COLOQUE_SUA_SENHA_AQUI';
+            }
+
             $pdo = new PDO(
-                "mysql:host=localhost;dbname=academia;charset=utf8mb4",
-                "root",
-                ""
+                "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+                $usuario,
+                $senha
             );
 
             $pdo->setAttribute(

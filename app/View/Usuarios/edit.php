@@ -138,6 +138,22 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <section class="students-panel">
 
+  
+
+        <?php if (isset($_SESSION['erro'])): ?>
+
+        <div class="alert alert-danger">
+
+            <i class="bi bi-exclamation-triangle-fill"></i>
+
+            <?= htmlspecialchars($_SESSION['erro']) ?>
+
+        </div>
+
+        <?php unset($_SESSION['erro']); ?>
+
+    <?php endif; ?>
+
             <div class="panel-header">
 
                 <div>

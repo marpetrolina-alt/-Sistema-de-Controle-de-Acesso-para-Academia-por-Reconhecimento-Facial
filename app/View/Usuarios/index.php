@@ -1,3 +1,4 @@
+
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -5,6 +6,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
+
+$baseUrl = '/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public';
 
 ?>
 
@@ -20,7 +23,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
     <title>Usuários - Academia</title>
 
     <link rel="stylesheet"
-          href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/css/alunos.css">
+          href="<?= $baseUrl ?>/css/alunos.css">
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -49,7 +52,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <nav class="menu">
 
-            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/dashboard">
+            <a href="<?= $baseUrl ?>/dashboard">
 
                 <i class="bi bi-house-door-fill"></i>
 
@@ -57,7 +60,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/alunos">
+            <a href="<?= $baseUrl ?>/alunos">
 
                 <i class="bi bi-people-fill"></i>
 
@@ -65,7 +68,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
             </a>
 
-            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios"
+            <a href="<?= $baseUrl ?>/usuarios"
                class="active">
 
                 <i class="bi bi-person-badge-fill"></i>
@@ -94,7 +97,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <div class="logout">
 
-            <a href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/logout">
+            <a href="<?= $baseUrl ?>/logout">
 
                 <i class="bi bi-box-arrow-right"></i>
 
@@ -117,7 +120,9 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                 <h1>Usuários</h1>
 
-                <p>Gerencie os usuários que possuem acesso ao sistema.</p>
+                <p>
+                    Gerencie os usuários que possuem acesso ao sistema.
+                </p>
 
             </div>
 
@@ -138,30 +143,46 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
         <section class="students-panel">
 
+            <?php if (isset($_SESSION['sucesso'])): ?>
+
+                <div class="alert alert-success">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <?= htmlspecialchars($_SESSION['sucesso']) ?>
+
+                </div>
+
+                <?php unset($_SESSION['sucesso']); ?>
+
+            <?php endif; ?>
+
+
             <div class="panel-header">
 
-    <div>
+                <div>
 
-        <h2>Lista de Usuários</h2>
+                    <h2>Lista de Usuários</h2>
 
-        <p>
-            Usuários cadastrados no sistema.
-        </p>
+                    <p>
+                        Usuários cadastrados no sistema.
+                    </p>
 
-    </div>
+                </div>
 
-    <a
-        href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios/create"
-        class="btn-primary"
-    >
+                <a
+                    href="<?= $baseUrl ?>/usuarios/create"
+                    class="btn-primary"
+                >
 
-        <i class="bi bi-person-plus-fill"></i>
+                    <i class="bi bi-person-plus-fill"></i>
 
-        Cadastrar Usuário
+                    Cadastrar Usuário
 
-    </a>
+                </a>
 
-</div>
+            </div>
+
 
             <!-- TABELA -->
 
@@ -187,6 +208,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                     </thead>
 
+
                     <tbody>
 
                         <?php if (empty($usuarios)): ?>
@@ -197,7 +219,9 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                                     <i class="bi bi-people"></i>
 
-                                    <strong>Nenhum usuário cadastrado</strong>
+                                    <strong>
+                                        Nenhum usuário cadastrado
+                                    </strong>
 
                                     <span>
                                         Não existem usuários cadastrados no sistema.
@@ -207,14 +231,16 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                             </tr>
 
+
                         <?php else: ?>
+
 
                             <?php foreach ($usuarios as $usuario): ?>
 
                                 <tr>
 
                                     <td>
-                                        <?= htmlspecialchars($usuario['id']) ?>
+                                        <?= htmlspecialchars((string) $usuario['id']) ?>
                                     </td>
 
                                     <td class="student-name">
@@ -234,15 +260,21 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                         <?php if ($usuario['status'] === 'ATIVO'): ?>
 
                                             <span class="status-active">
+
                                                 <i class="bi bi-circle-fill"></i>
+
                                                 Ativo
+
                                             </span>
 
                                         <?php else: ?>
 
                                             <span class="status-inactive">
+
                                                 <i class="bi bi-circle-fill"></i>
+
                                                 Inativo
+
                                             </span>
 
                                         <?php endif; ?>
@@ -252,7 +284,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                     <td class="actions">
 
                                         <a
-                                            href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios/edit?id=<?= $usuario['id'] ?>"
+                                            href="<?= $baseUrl ?>/usuarios/edit?id=<?= urlencode((string) $usuario['id']) ?>"
                                             class="btn-edit"
                                             title="Editar usuário"
                                         >
@@ -262,7 +294,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
                                         </a>
 
                                         <a
-                                            href="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/usuarios/delete?id=<?= $usuario['id'] ?>"
+                                            href="<?= $baseUrl ?>/usuarios/delete?id=<?= urlencode((string) $usuario['id']) ?>"
                                             class="btn-delete"
                                             title="Excluir usuário"
                                             onclick="return confirm('Tem certeza que deseja excluir este usuário?')"
@@ -278,7 +310,9 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
 
                             <?php endforeach; ?>
 
+
                         <?php endif; ?>
+
 
                     </tbody>
 

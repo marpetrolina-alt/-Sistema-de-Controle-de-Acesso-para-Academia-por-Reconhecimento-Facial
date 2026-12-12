@@ -1009,3 +1009,76 @@ tbody tr:hover {
 .btn-escolher-foto i {
     color: black!important;
 }
+
+
+/* =========================================
+   MENSAGENS DO SISTEMA
+========================================= */
+
+.students-panel .alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 20px;
+    margin-bottom: 24px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* MENSAGEM DE ERRO */
+
+.students-panel .alert.alert-danger {
+    background: #fee2e2 !important;
+
+    color: #b91c1c !important;
+
+    border: 1px solid #fecaca;
+
+    border-left: 5px solid #dc2626;
+}
+
+
+/* MENSAGEM DE SUCESSO */
+
+.students-panel .alert.alert-success {
+    background: #dcfce7 !important;
+
+    color: #15803d !important;
+
+    border: 1px solid #bbf7d0;
+
+    border-left: 5px solid #22c55e;
+}
+
+
+/* ÍCONE DA MENSAGEM */
+
+.students-panel .alert i {
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+
+/* ÍCONE DE ERRO */
+
+.students-panel .alert-danger i {
+    color: #dc2626 !important;
+}
+
+
+/* ÍCONE DE SUCESSO */
+
+.students-panel .alert-success i {
+    color: #16a34a !important;
+}

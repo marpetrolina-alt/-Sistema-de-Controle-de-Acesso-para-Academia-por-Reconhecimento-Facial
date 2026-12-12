@@ -58,6 +58,16 @@ if (session_status() === PHP_SESSION_NONE) {
             Faça login para continuar.
         </p>
 
+<?php if (isset($_SESSION['erro_login'])): ?>
+
+    <div class="login-error">
+        <?= htmlspecialchars($_SESSION['erro_login']) ?>
+    </div>
+
+    <?php unset($_SESSION['erro_login']); ?>
+
+<?php endif; ?>
+
 
         <form method="POST"
               action="/-Sistema-de-Controle-de-Acesso-para-Academia-por-Reconhecimento-Facial/public/login/autenticar"
